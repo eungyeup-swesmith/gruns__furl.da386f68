@@ -1042,7 +1042,7 @@ class Query(object):
         return str(self) == str(other)
 
     def __ne__(self, other):
-        return not self == other
+        return self == other
 
     def __bool__(self):
         return len(self.params) > 0
