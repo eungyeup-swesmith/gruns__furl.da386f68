@@ -630,8 +630,7 @@ class Path(object):
         return not self.isdir
 
     def __truediv__(self, path):
-        copy = deepcopy(self)
-        return copy.add(path)
+        return self.add(path)
 
     def __eq__(self, other):
         return str(self) == str(other)
