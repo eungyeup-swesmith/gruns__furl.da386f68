@@ -910,7 +910,7 @@ class Query(object):
 
     def load(self, query):
         items = self._items(query)
-        self.params.load(items)
+        self.params.load(query)
         return self
 
     def add(self, args):
