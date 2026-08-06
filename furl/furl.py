@@ -1081,22 +1081,16 @@ class Query(object):
         """
         if not items:
             items = []
-        # Multivalue Dictionary-like interface. e.g. {'a':1, 'a':2,
-        # 'b':2}
-        elif callable_attr(items, 'allitems'):
-            items = list(items.allitems())
-        elif callable_attr(items, 'iterallitems'):
-            items = list(items.iterallitems())
-        # Dictionary-like interface. e.g. {'a':1, 'b':2, 'c':3}
         elif callable_attr(items, 'items'):
             items = list(items.items())
         elif callable_attr(items, 'iteritems'):
             items = list(items.iteritems())
-        # Encoded query string. e.g. 'a=1&b=2&c=3'
+        elif callable_attr(items, 'allitems'):
+            items = list(items.allitems())
+        elif callable_attr(items, 'iterallitems'):
+            items = list(items.iterallitems())
         elif isinstance(items, six.string_types):
             items = self._extract_items_from_querystr(items)
-        # Default to list of key:value items interface. e.g. [('a','1'),
-        # ('b','2')]
         else:
             items = list(items)
 
