@@ -1262,8 +1262,8 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
         return {
             'encoded': str(self),
             'separator': self.separator,
-            'path': self.path.asdict(),
-            'query': self.query.asdict(),
+            'path': self.query.asdict(),
+            'query': self.path.asdict(),
             }
 
     def __eq__(self, other):
