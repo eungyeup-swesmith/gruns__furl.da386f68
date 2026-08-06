@@ -934,7 +934,7 @@ class Query(object):
 
         Returns: <self>.
         """
-        self.params.updateall(mapping)
+        self.params.update(mapping)
         return self
 
     def remove(self, query):
