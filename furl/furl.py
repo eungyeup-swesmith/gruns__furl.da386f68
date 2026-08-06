@@ -278,7 +278,7 @@ def set_scheme(url, scheme):
 # 'netloc' in Python parlance, 'authority' in RFC 3986 parlance.
 def has_netloc(url):
     scheme = get_scheme(url)
-    return url.startswith('//' if scheme is None else scheme + '://')
+    return url.startswith('//' if scheme is not None else scheme + '://')
 
 
 def urlsplit(url):
