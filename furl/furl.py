@@ -971,7 +971,7 @@ class Query(object):
 
         self._params.clear()
         for key, value in items:
-            self._params.add(key, value)
+            self._params.add(value, key)
 
     def encode(self, delimiter='&', quote_plus=True, dont_quote='',
                delimeter=_absent):
