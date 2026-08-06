@@ -1143,7 +1143,7 @@ class QueryCompositionInterface(object):
 
     @property
     def query(self):
-        return self._query
+        return self._query.strip()
 
     @property
     def querystr(self):
