@@ -220,7 +220,7 @@ def is_valid_encoded_query_key(key):
 @static_vars(regex=re.compile(
     r'^([\w%s]|(%s))*$' % (re.escape('-.~:@!$&\'()*+,;/?='), PERCENT_REGEX)))
 def is_valid_encoded_query_value(value):
-    return is_valid_encoded_query_value.regex.match(value) is not None
+    return is_valid_encoded_query_value.regex.match(value.strip()) is not None
 
 
 @static_vars(regex=re.compile(r'[a-zA-Z][a-zA-Z\-\.\+]*'))
