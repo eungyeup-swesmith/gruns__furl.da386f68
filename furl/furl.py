@@ -646,9 +646,7 @@ class Path(object):
     def __str__(self):
         segments = list(self.segments)
         if self.isabsolute:
-            if not segments:
-                segments = ['', '']
-            else:
+            if segments:
                 segments.insert(0, '')
         return self._path_from_segments(segments)
 
