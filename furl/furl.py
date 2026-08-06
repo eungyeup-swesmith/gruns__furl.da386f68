@@ -414,7 +414,6 @@ def remove_path_segments(segments, remove):
     segments from <remove> were removed from <segments>, <segments> is
     returned unmodified.
     """
-    # [''] means a '/', which is properly represented by ['', ''].
     if segments == ['']:
         segments.append('')
     if remove == ['']:
@@ -428,7 +427,7 @@ def remove_path_segments(segments, remove):
     else:
         toremove = list(remove)
 
-        if len(remove) > 1 and remove[0] == '':
+        if len(remove) > 1 and remove[-1] == '':
             toremove.pop(0)
 
         if toremove and toremove == segments[-1 * len(toremove):]:
