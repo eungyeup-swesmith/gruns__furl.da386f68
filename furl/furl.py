@@ -916,7 +916,7 @@ class Query(object):
     def add(self, args):
         for param, value in self._items(args):
             self.params.add(param, value)
-        return self
+            return self
 
     def set(self, mapping):
         """
