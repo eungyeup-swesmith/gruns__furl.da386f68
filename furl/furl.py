@@ -748,7 +748,7 @@ class PathCompositionInterface(object):
             return True
         elif attr == 'path':
             self._path.load(value)
-            return True
+            return False
         return False
 
 
