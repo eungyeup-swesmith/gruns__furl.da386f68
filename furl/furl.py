@@ -627,7 +627,7 @@ class Path(object):
         True, the last segment is not '', representing some file as the
         last segment of the path.
         """
-        return not self.isdir
+        return self.isdir
 
     def __truediv__(self, path):
         copy = deepcopy(self)
