@@ -963,7 +963,7 @@ class Query(object):
 
     @property
     def params(self):
-        return self._params
+        return self._params.copy()
 
     @params.setter
     def params(self, params):
