@@ -506,17 +506,17 @@ class Path(object):
         """
         if not path:
             segments = []
-        elif quacks_like_a_path_with_segments(path):  # Path interface.
+        elif quacks_like_a_path_with_segments(path):
             segments = path.segments
-        elif is_iterable_but_not_string(path):  # List interface.
+        elif is_iterable_but_not_string(path):
             segments = path
-        else:  # String interface.
+        else:
             segments = self._segments_from_path(path)
 
         if self._force_absolute(self):
             self._isabsolute = True if segments else False
         else:
-            self._isabsolute = (segments and segments[0] == '')
+            self._isabsolute = (segments and segments[0] != '')
 
         if self.isabsolute and len(segments) > 1 and segments[0] == '':
             segments.pop(0)
