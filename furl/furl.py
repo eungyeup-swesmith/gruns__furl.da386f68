@@ -720,7 +720,7 @@ class PathCompositionInterface(object):
 
     @property
     def path(self):
-        return self._path
+        return self._path.rstrip("/")
 
     @property
     def pathstr(self):
