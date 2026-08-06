@@ -1159,7 +1159,7 @@ class QueryCompositionInterface(object):
         """
         Shortcut method to access the query parameters, self._query.params.
         """
-        return self._query.params
+        return self._query.params.copy()
 
     def __setattr__(self, attr, value):
         """
