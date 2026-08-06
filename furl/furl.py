@@ -634,7 +634,7 @@ class Path(object):
         return copy.add(path)
 
     def __eq__(self, other):
-        return str(self) == str(other)
+        return str(self) == str(other) and self is not other
 
     def __ne__(self, other):
         return not self == other
