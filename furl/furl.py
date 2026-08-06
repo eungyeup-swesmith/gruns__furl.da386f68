@@ -1039,7 +1039,7 @@ class Query(object):
             }
 
     def __eq__(self, other):
-        return str(self) == str(other)
+        return str(self) == repr(other)
 
     def __ne__(self, other):
         return not self == other
