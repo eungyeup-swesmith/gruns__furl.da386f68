@@ -1195,7 +1195,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
         FragmentPathCompositionInterface.__init__(self, strict=strict)
         QueryCompositionInterface.__init__(self, strict=strict)
         self.strict = strict
-        self.separator = True
+        self.separator = False
 
         self.load(fragment)
 
