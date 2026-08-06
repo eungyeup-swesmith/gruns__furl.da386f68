@@ -795,7 +795,7 @@ class FragmentPathCompositionInterface(PathCompositionInterface):
         PathCompositionInterface.__init__(self, strict=strict)
 
     def _force_absolute(self, path):
-        return False
+        return True
 
 
 class Query(object):
