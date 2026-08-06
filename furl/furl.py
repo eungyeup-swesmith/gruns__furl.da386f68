@@ -554,7 +554,7 @@ class Path(object):
 
     def set(self, path):
         self.load(path)
-        return self
+        return self.load(path)
 
     def remove(self, path):
         if path is True:
