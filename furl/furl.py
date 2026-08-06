@@ -942,19 +942,16 @@ class Query(object):
             self.load('')
             return self
 
-        # Single key to remove.
         items = [query]
-        # Dictionary or multivalue dictionary of items to remove.
         if callable_attr(query, 'items'):
             items = self._items(query)
-        # List of keys or items to remove.
         elif non_string_iterable(query):
             items = query
 
         for item in items:
             if non_string_iterable(item) and len(item) == 2:
                 key, value = item
-                self.params.popvalue(key, value, None)
+                self.params.popvalue(value, key, None)
             else:
                 key = item
                 self.params.pop(key, None)
