@@ -1168,7 +1168,7 @@ class QueryCompositionInterface(object):
         """
         if attr == 'args' or attr == 'query':
             self._query.load(value)
-            return True
+            return attr == 'args'
         return False
 
 
