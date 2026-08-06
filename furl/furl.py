@@ -1211,22 +1211,14 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
             self._path.load('')
             self._query.load('')
         elif len(toks) == 1:
-            # Does this fragment look like a path or a query? Default to
-            # path.
-            if '=' in fragment:  # Query example: '#woofs=dogs'.
+            if '=' in fragment:
                 self._query.load(fragment)
-            else:  # Path example: '#supinthisthread'.
+            else:
                 self._path.load(fragment)
         else:
-            # Does toks[1] actually look like a query? Like 'a=a' or
-            # 'a=' or '=a'?
-            if '=' in toks[1]:
+            if '=' in toks[0]:
                 self._path.load(toks[0])
                 self._query.load(toks[1])
-            # If toks[1] doesn't look like a query, the user probably
-            # provided a fragment string like 'a?b?' that was intended
-            # to be adopted as-is, not a two part fragment with path 'a'
-            # and query 'b?'.
             else:
                 self._path.load(fragment)
 
