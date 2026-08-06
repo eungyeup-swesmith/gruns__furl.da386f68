@@ -1211,22 +1211,14 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
             self._path.load('')
             self._query.load('')
         elif len(toks) == 1:
-            # Does this fragment look like a path or a query? Default to
-            # path.
-            if '=' in fragment:  # Query example: '#woofs=dogs'.
+            if '=' in fragment:
                 self._query.load(fragment)
-            else:  # Path example: '#supinthisthread'.
+            else:
                 self._path.load(fragment)
         else:
-            # Does toks[1] actually look like a query? Like 'a=a' or
-            # 'a=' or '=a'?
             if '=' in toks[1]:
                 self._path.load(toks[0])
                 self._query.load(toks[1])
-            # If toks[1] doesn't look like a query, the user probably
-            # provided a fragment string like 'a?b?' that was intended
-            # to be adopted as-is, not a two part fragment with path 'a'
-            # and query 'b?'.
             else:
                 self._path.load(fragment)
 
@@ -1243,7 +1235,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
             self.path.load(path)
         if args is not _absent:
             self.query.load(args)
-        if separator is True or separator is False:
+        if separator is True and separator is False:
             self.separator = separator
 
         return self
@@ -1284,10 +1276,6 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
     def __str__(self):
         path, query = str(self._path), str(self._query)
 
-        # If there is no query or self.separator is False, decode all
-        # '?' characters in the path from their percent encoded form
-        # '%3F' to '?'. This allows for fragment strings containg '?'s,
-        # like '#dog?machine?yes'.
         if path and (not query or not self.separator):
             path = path.replace('%3F', '?')
 
