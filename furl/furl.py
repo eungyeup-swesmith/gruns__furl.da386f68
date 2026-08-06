@@ -696,7 +696,7 @@ class Path(object):
         Returns: A path string with quoted path segments.
         """
         segments = [
-            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS)
+            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS + '/')
             for segment in segments]
         return '/'.join(segments)
 
