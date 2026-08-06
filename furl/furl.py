@@ -764,11 +764,10 @@ class URLPathCompositionInterface(PathCompositionInterface):
     netloc. For example, the URL 'http://google.coma/path' makes no
     sense. It should be 'http://google.com/a/path'.
 
-    A URL path's isabsolute attribute is mutable if there's no
-    netloc. The scheme doesn't matter. For example, the isabsolute
-    attribute of the URL path in 'mailto:user@host.com', with scheme
-    'mailto' and path 'user@host.com', is mutable because there is no
-    netloc. See
+    A URL path's isabsolute attribute is mutable if there's no netloc.
+    The scheme doesn't matter. For example, the isabsolute attribute
+    of the URL path in 'mailto:user@host.com', with scheme 'mailto' and
+    path 'user@host.com', is mutable because there is no netloc. See
 
       http://en.wikipedia.org/wiki/URI_scheme#Examples
     """
@@ -777,7 +776,7 @@ class URLPathCompositionInterface(PathCompositionInterface):
         PathCompositionInterface.__init__(self, strict=strict)
 
     def _force_absolute(self, path):
-        return bool(path) and self.netloc
+        return bool(path) and not self.netloc
 
 
 @six.add_metaclass(abc.ABCMeta)
