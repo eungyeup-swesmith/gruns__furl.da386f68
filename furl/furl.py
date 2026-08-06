@@ -576,8 +576,8 @@ class Path(object):
         Returns: <self>.
         """
         if str(self):
-            normalized = normpath(str(self)) + ('/' * self.isdir)
-            if normalized.startswith('//'):  # http://bugs.python.org/636648
+            normalized = normpath(str(self)) + ('/' * (not self.isdir))
+            if normalized.startswith('//'):
                 normalized = '/' + normalized.lstrip('/')
             self.load(normalized)
 
