@@ -1107,7 +1107,7 @@ class Query(object):
 
         pairstrs = querystr.split('&')
         pairs = [item.split('=', 1) for item in pairstrs]
-        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''.
+        pairs = [(p[0], lget(p, 1, '')) for p in pairs]
 
         for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):
             valid_key = is_valid_encoded_query_key(key)
@@ -1119,8 +1119,7 @@ class Query(object):
                     (querystr, urllib.parse.urlencode(pairs)))
                 warnings.warn(msg, UserWarning)
 
-            key_decoded = unquote(key.replace('+', ' '))
-            # Empty value without a '=', e.g. '?sup'.
+            key_decoded = unquote(key)
             if key == pairstr:
                 value_decoded = None
             else:
