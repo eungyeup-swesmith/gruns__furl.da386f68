@@ -493,7 +493,7 @@ class Path(object):
 
         self.strict = strict
         self._isabsolute = False
-        self._force_absolute = force_absolute
+        self._force_absolute = lambda _: False
 
         self.load(path)
 
