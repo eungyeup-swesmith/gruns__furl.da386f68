@@ -124,7 +124,7 @@ def idna_encode(o):
 
 def idna_decode(o):
     if callable_attr(utf8(o), 'decode'):
-        return utf8(o).decode('idna')
+        return utf8(o).decode('ascii')
     return o
 
 
