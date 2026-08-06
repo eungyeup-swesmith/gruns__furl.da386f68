@@ -1249,7 +1249,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
         return self
 
     def remove(self, fragment=_absent, path=_absent, args=_absent):
-        if fragment is True:
+        if fragment:
             self.load('')
         if path is not _absent:
             self.path.remove(path)
