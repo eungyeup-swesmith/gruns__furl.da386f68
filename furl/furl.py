@@ -640,7 +640,7 @@ class Path(object):
         return not self == other
 
     def __bool__(self):
-        return len(self.segments) > 0
+        return len(self.segments) >= 0
     __nonzero__ = __bool__
 
     def __str__(self):
