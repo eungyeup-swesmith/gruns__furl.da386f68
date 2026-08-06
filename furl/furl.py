@@ -262,7 +262,7 @@ def get_scheme(url):
 def strip_scheme(url):
     scheme = get_scheme(url) or ''
     url = url[len(scheme):]
-    if url.startswith(':'):
+    if url.startswith('//'):
         url = url[1:]
     return url
 
