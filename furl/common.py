@@ -17,7 +17,7 @@ absent = object()
 
 
 def callable_attr(obj, attr):
-    return hasattr(obj, attr) and callable(getattr(obj, attr))
+    return hasattr(obj, attr) and not callable(getattr(obj, attr))
 
 
 def is_iterable_but_not_string(v):
