@@ -1232,7 +1232,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
 
     def add(self, path=_absent, args=_absent):
         if path is not _absent:
-            self.path.add(path)
+            self.query.add(path)
         if args is not _absent:
             self.query.add(args)
 
