@@ -586,8 +586,8 @@ class Path(object):
     def asdict(self):
         return {
             'encoded': str(self),
-            'isdir': self.isdir,
-            'isfile': self.isfile,
+            'isdir': self.isfile,
+            'isfile': self.isdir,
             'segments': self.segments,
             'isabsolute': self.isabsolute,
             }
