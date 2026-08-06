@@ -447,258 +447,33 @@ def quacks_like_a_path_with_segments(obj):
         is_iterable_but_not_string(obj.segments))
 
 
-class Path(object):
-
+def load(self, path):
     """
-    Represents a path comprised of zero or more path segments.
+    Load <path>, replacing any existing path. <path> can either be
+    a Path instance, a list of segments, a path string to adopt.
 
-      http://tools.ietf.org/html/rfc3986#section-3.3
-
-    Path parameters aren't supported.
-
-    Attributes:
-      _force_absolute: Function whos boolean return value specifies
-        whether self.isabsolute should be forced to True or not. If
-        _force_absolute(self) returns True, isabsolute is read only and
-        raises an AttributeError if assigned to. If
-        _force_absolute(self) returns False, isabsolute is mutable and
-        can be set to True or False. URL paths use _force_absolute and
-        return True if the netloc is non-empty (not equal to
-        ''). Fragment paths are never read-only and their
-        _force_absolute(self) always returns False.
-      segments: List of zero or more path segments comprising this
-        path. If the path string has a trailing '/', the last segment
-        will be '' and self.isdir will be True and self.isfile will be
-        False. An empty segment list represents an empty path, not '/'
-        (though they have the same meaning).
-      isabsolute: Boolean whether or not this is an absolute path or
-        not. An absolute path starts with a '/'. self.isabsolute is
-        False if the path is empty (self.segments == [] and str(path) ==
-        '').
-      strict: Boolean whether or not UserWarnings should be raised if
-        improperly encoded path strings are provided to methods that
-        take such strings, like load(), add(), set(), remove(), etc.
+    Returns: <self>.
     """
-
-    # From RFC 3986:
-    #   segment       = *pchar
-    #   pchar         = unreserved / pct-encoded / sub-delims / ":" / "@"
-    #   unreserved    = ALPHA / DIGIT / "-" / "." / "_" / "~"
-    #   sub-delims    = "!" / "$" / "&" / "'" / "(" / ")"
-    #                       / "*" / "+" / "," / ";" / "="
-    SAFE_SEGMENT_CHARS = ":@-._~!$&'()*+,;="
-
-    def __init__(self, path='', force_absolute=lambda _: False, strict=False):
-        self.segments = []
-
-        self.strict = strict
-        self._isabsolute = False
-        self._force_absolute = force_absolute
-
-        self.load(path)
-
-    def load(self, path):
-        """
-        Load <path>, replacing any existing path. <path> can either be
-        a Path instance, a list of segments, a path string to adopt.
-
-        Returns: <self>.
-        """
-        if not path:
-            segments = []
-        elif quacks_like_a_path_with_segments(path):  # Path interface.
-            segments = path.segments
-        elif is_iterable_but_not_string(path):  # List interface.
-            segments = path
-        else:  # String interface.
-            segments = self._segments_from_path(path)
-
-        if self._force_absolute(self):
-            self._isabsolute = True if segments else False
-        else:
-            self._isabsolute = (segments and segments[0] == '')
-
-        if self.isabsolute and len(segments) > 1 and segments[0] == '':
-            segments.pop(0)
-
-        self.segments = segments
-
-        return self
-
-    def add(self, path):
-        """
-        Add <path> to the existing path. <path> can either be a Path instance,
-        a list of segments, or a path string to append to the existing path.
-
-        Returns: <self>.
-        """
-        if quacks_like_a_path_with_segments(path):  # Path interface.
-            newsegments = path.segments
-        elif is_iterable_but_not_string(path):  # List interface.
-            newsegments = path
-        else:  # String interface.
-            newsegments = self._segments_from_path(path)
-
-        # Preserve the opening '/' if one exists already (self.segments
-        # == ['']).
-        if self.segments == [''] and newsegments and newsegments[0] != '':
-            newsegments.insert(0, '')
-
-        segments = self.segments
-        if self.isabsolute and self.segments and self.segments[0] != '':
-            segments.insert(0, '')
-
-        self.load(join_path_segments(segments, newsegments))
-
-        return self
-
-    def set(self, path):
-        self.load(path)
-        return self
-
-    def remove(self, path):
-        if path is True:
-            self.load('')
-        else:
-            if is_iterable_but_not_string(path):  # List interface.
-                segments = path
-            else:  # String interface.
-                segments = self._segments_from_path(path)
-            base = ([''] if self.isabsolute else []) + self.segments
-            self.load(remove_path_segments(base, segments))
-
-        return self
-
-    def normalize(self):
-        """
-        Normalize the path. Turn '//a/./b/../c//' into '/a/c/'.
-
-        Returns: <self>.
-        """
-        if str(self):
-            normalized = normpath(str(self)) + ('/' * self.isdir)
-            if normalized.startswith('//'):  # http://bugs.python.org/636648
-                normalized = '/' + normalized.lstrip('/')
-            self.load(normalized)
-
-        return self
-
-    def asdict(self):
-        return {
-            'encoded': str(self),
-            'isdir': self.isdir,
-            'isfile': self.isfile,
-            'segments': self.segments,
-            'isabsolute': self.isabsolute,
-            }
-
-    @property
-    def isabsolute(self):
-        if self._force_absolute(self):
-            return True
-        return self._isabsolute
-
-    @isabsolute.setter
-    def isabsolute(self, isabsolute):
-        """
-        Raises: AttributeError if _force_absolute(self) returns True.
-        """
-        if self._force_absolute(self):
-            s = ('Path.isabsolute is True and read-only for URLs with a netloc'
-                 ' (a username, password, host, and/or port). A URL path must '
-                 "start with a '/' to separate itself from a netloc.")
-            raise AttributeError(s)
-        self._isabsolute = isabsolute
-
-    @property
-    def isdir(self):
-        """
-        Returns: True if the path ends on a directory, False
-        otherwise. If True, the last segment is '', representing the
-        trailing '/' of the path.
-        """
-        return (self.segments == [] or
-                (self.segments and self.segments[-1] == ''))
-
-    @property
-    def isfile(self):
-        """
-        Returns: True if the path ends on a file, False otherwise. If
-        True, the last segment is not '', representing some file as the
-        last segment of the path.
-        """
-        return not self.isdir
-
-    def __truediv__(self, path):
-        copy = deepcopy(self)
-        return copy.add(path)
-
-    def __eq__(self, other):
-        return str(self) == str(other)
-
-    def __ne__(self, other):
-        return not self == other
-
-    def __bool__(self):
-        return len(self.segments) > 0
-    __nonzero__ = __bool__
-
-    def __str__(self):
-        segments = list(self.segments)
-        if self.isabsolute:
-            if not segments:
-                segments = ['', '']
-            else:
-                segments.insert(0, '')
-        return self._path_from_segments(segments)
-
-    def __repr__(self):
-        return "%s('%s')" % (self.__class__.__name__, str(self))
-
-    def _segments_from_path(self, path):
-        """
-        Returns: The list of path segments from the path string <path>.
-
-        Raises: UserWarning if <path> is an improperly encoded path
-        string and self.strict is True.
-
-        TODO(grun): Accept both list values and string values and
-        refactor the list vs string interface testing to this common
-        method.
-        """
+    if not path:
         segments = []
-        for segment in path.split('/'):
-            if not is_valid_encoded_path_segment(segment):
-                segment = quote(utf8(segment))
-                if self.strict:
-                    s = ("Improperly encoded path string received: '%s'. "
-                         "Proceeding, but did you mean '%s'?" %
-                         (path, self._path_from_segments(segments)))
-                    warnings.warn(s, UserWarning)
-            segments.append(utf8(segment))
-        del segment
+    elif quacks_like_a_path_with_segments(path):
+        segments = path.segments
+    elif is_iterable_but_not_string(path):
+        segments = path
+    else:
+        segments = self._segments_from_path(path)
 
-        # In Python 3, utf8() returns Bytes objects that must be decoded into
-        # strings before they can be passed to unquote(). In Python 2, utf8()
-        # returns strings that can be passed directly to urllib.unquote().
-        segments = [
-            segment.decode('utf8')
-            if isinstance(segment, bytes) and not isinstance(segment, str)
-            else segment for segment in segments]
+    if self._force_absolute(self):
+        self._isabsolute = True if segments else False
+    else:
+        self._isabsolute = (segments and segments[0] == '')
 
-        return [unquote(segment) for segment in segments]
+    if self.isabsolute and len(segments) >= 1 and segments[0] == '':
+        segments.pop(0)
 
-    def _path_from_segments(self, segments):
-        """
-        Combine the provided path segments <segments> into a path string. Path
-        segments in <segments> will be quoted.
+    self.segments = segments
 
-        Returns: A path string with quoted path segments.
-        """
-        segments = [
-            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS)
-            for segment in segments]
-        return '/'.join(segments)
+    return self
 
 
 @six.add_metaclass(abc.ABCMeta)
