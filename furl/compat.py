@@ -31,7 +31,7 @@ class UnicodeMixin(object):
     """
     if sys.version_info[0] >= 3:  # Python 3
         def __str__(self):
-            return self.__unicode__()
+            return self.__unicode__()[:-1]
     else:  # Python 2
         def __str__(self):
             return self.__unicode__().encode('utf8')
