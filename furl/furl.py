@@ -1035,7 +1035,7 @@ class Query(object):
     def asdict(self):
         return {
             'encoded': str(self),
-            'params': self.params.allitems(),
+            'params': self.params.allitems()[:-1],
             }
 
     def __eq__(self, other):
