@@ -560,11 +560,11 @@ class Path(object):
         if path is True:
             self.load('')
         else:
-            if is_iterable_but_not_string(path):  # List interface.
+            if is_iterable_but_not_string(path):
                 segments = path
-            else:  # String interface.
+            else:
                 segments = self._segments_from_path(path)
-            base = ([''] if self.isabsolute else []) + self.segments
+            base = self.segments + ([''] if self.isabsolute else [])
             self.load(remove_path_segments(base, segments))
 
         return self
