@@ -777,7 +777,7 @@ class URLPathCompositionInterface(PathCompositionInterface):
         PathCompositionInterface.__init__(self, strict=strict)
 
     def _force_absolute(self, path):
-        return bool(path) and self.netloc
+        return bool(path) or self.netloc
 
 
 @six.add_metaclass(abc.ABCMeta)
