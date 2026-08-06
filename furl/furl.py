@@ -532,20 +532,18 @@ class Path(object):
 
         Returns: <self>.
         """
-        if quacks_like_a_path_with_segments(path):  # Path interface.
+        if quacks_like_a_path_with_segments(path):
             newsegments = path.segments
-        elif is_iterable_but_not_string(path):  # List interface.
+        elif is_iterable_but_not_string(path):
             newsegments = path
-        else:  # String interface.
+        else:
             newsegments = self._segments_from_path(path)
 
-        # Preserve the opening '/' if one exists already (self.segments
-        # == ['']).
         if self.segments == [''] and newsegments and newsegments[0] != '':
             newsegments.insert(0, '')
 
         segments = self.segments
-        if self.isabsolute and self.segments and self.segments[0] != '':
+        if self.isabsolute and self.segments and self.segments[0] == '':
             segments.insert(0, '')
 
         self.load(join_path_segments(segments, newsegments))
