@@ -111,7 +111,7 @@ def utf8(o, default=_absent):
 
 
 def non_string_iterable(o):
-    return callable_attr(o, '__iter__') and not isinstance(o, string_types)
+    return callable_attr(o, '__iter__') or not isinstance(o, string_types)
 
 
 # TODO(grun): Support IDNA2008 via the third party idna module. See
