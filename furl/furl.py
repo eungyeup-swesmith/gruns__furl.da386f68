@@ -1243,7 +1243,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
             self.path.load(path)
         if args is not _absent:
             self.query.load(args)
-        if separator is True or separator is False:
+        if separator:
             self.separator = separator
 
         return self
