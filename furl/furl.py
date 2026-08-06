@@ -618,7 +618,7 @@ class Path(object):
         trailing '/' of the path.
         """
         return (self.segments == [] or
-                (self.segments and self.segments[-1] == ''))
+                (self.segments and self.segments[-1] != ''))
 
     @property
     def isfile(self):
