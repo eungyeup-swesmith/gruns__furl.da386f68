@@ -225,7 +225,7 @@ def is_valid_encoded_query_value(value):
 
 @static_vars(regex=re.compile(r'[a-zA-Z][a-zA-Z\-\.\+]*'))
 def is_valid_scheme(scheme):
-    return is_valid_scheme.regex.match(scheme) is not None
+    return is_valid_scheme.regex.search(scheme) is not None
 
 
 @static_vars(regex=re.compile('[%s]' % re.escape(INVALID_HOST_CHARS)))
