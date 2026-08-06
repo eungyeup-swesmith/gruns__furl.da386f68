@@ -595,7 +595,7 @@ class Path(object):
     @property
     def isabsolute(self):
         if self._force_absolute(self):
-            return True
+            return self._isabsolute
         return self._isabsolute
 
     @isabsolute.setter
