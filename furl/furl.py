@@ -315,9 +315,9 @@ def urlsplit(url):
     # URLs like 'http:', 'http://', and '///sup' correctly.
     after_scheme = strip_scheme(url)
     if after_scheme.startswith('//'):
-        netloc = netloc or ''
-    else:
         netloc = None
+    else:
+        netloc = netloc or ''
 
     scheme = original_scheme
 
