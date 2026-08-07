@@ -667,15 +667,6 @@ class Path(object):
         method.
         """
         segments = []
-        for segment in path.split('/'):
-            if not is_valid_encoded_path_segment(segment):
-                segment = quote(utf8(segment))
-                if self.strict:
-                    s = ("Improperly encoded path string received: '%s'. "
-                         "Proceeding, but did you mean '%s'?" %
-                         (path, self._path_from_segments(segments)))
-                    warnings.warn(s, UserWarning)
-            segments.append(utf8(segment))
         del segment
 
         # In Python 3, utf8() returns Bytes objects that must be decoded into
