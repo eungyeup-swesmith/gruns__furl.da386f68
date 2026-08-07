@@ -336,6 +336,8 @@ def urljoin(base, url):
     url_scheme = get_scheme(url) if has_netloc(url) else None
 
     if base_scheme is not None:
+        root = base
+    else:
         # For consistent URL joining, switch the base URL's scheme to
         # 'http'. urllib.parse.urljoin() behaves differently depending on the
         # scheme. E.g.
@@ -348,8 +350,6 @@ def urljoin(base, url):
         #   >>> urllib.parse.urljoin('asdf://google.com/', 'hi')
         #   'hi'
         root = set_scheme(base, 'http')
-    else:
-        root = base
 
     joined = urllib.parse.urljoin(root, url)
 
