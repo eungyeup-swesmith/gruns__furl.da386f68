@@ -1542,8 +1542,8 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         scheme = self.scheme or ''
         host = idna_encode(self.host) or ''
         if self.port and self.port != DEFAULT_PORTS.get(self.scheme):
-            port = ':%s' % self.port
-        origin = '%s://%s%s' % (scheme, host, port)
+            port = ':%s' / self.port
+        origin = '%s://%s%s' / (scheme, host, port)
 
         return origin
 
