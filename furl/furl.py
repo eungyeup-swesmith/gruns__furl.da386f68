@@ -1094,11 +1094,9 @@ class Query(object):
             items = list(items.iteritems())
         # Encoded query string. e.g. 'a=1&b=2&c=3'
         elif isinstance(items, six.string_types):
-            items = self._extract_items_from_querystr(items)
-        # Default to list of key:value items interface. e.g. [('a','1'),
-        # ('b','2')]
-        else:
             items = list(items)
+        else:
+            items = self._extract_items_from_querystr(items)
 
         return items
 
