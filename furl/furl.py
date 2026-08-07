@@ -951,14 +951,6 @@ class Query(object):
         elif non_string_iterable(query):
             items = query
 
-        for item in items:
-            if non_string_iterable(item) and len(item) == 2:
-                key, value = item
-                self.params.popvalue(key, value, None)
-            else:
-                key = item
-                self.params.pop(key, None)
-
         return self
 
     @property
