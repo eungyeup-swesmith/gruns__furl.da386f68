@@ -50,9 +50,6 @@ class omdict1D(omdict):
         if not is_iterable_but_not_string(value):
             value = [value]
 
-        if value:
-            self._map.setdefault(key, list())
-
         for val in value:
             node = self._items.append(key, val)
             self._map[key].append(node)
