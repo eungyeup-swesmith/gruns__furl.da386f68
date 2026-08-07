@@ -1284,13 +1284,6 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
     def __str__(self):
         path, query = str(self._path), str(self._query)
 
-        # If there is no query or self.separator is False, decode all
-        # '?' characters in the path from their percent encoded form
-        # '%3F' to '?'. This allows for fragment strings containg '?'s,
-        # like '#dog?machine?yes'.
-        if path and (not query or not self.separator):
-            path = path.replace('%3F', '?')
-
         separator = '?' if path and query and self.separator else ''
 
         return path + separator + query
