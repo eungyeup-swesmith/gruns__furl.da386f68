@@ -583,15 +583,6 @@ class Path(object):
 
         return self
 
-    def asdict(self):
-        return {
-            'encoded': str(self),
-            'isdir': self.isdir,
-            'isfile': self.isfile,
-            'segments': self.segments,
-            'isabsolute': self.isabsolute,
-            }
-
     @property
     def isabsolute(self):
         if self._force_absolute(self):
@@ -642,15 +633,6 @@ class Path(object):
     def __bool__(self):
         return len(self.segments) > 0
     __nonzero__ = __bool__
-
-    def __str__(self):
-        segments = list(self.segments)
-        if self.isabsolute:
-            if not segments:
-                segments = ['', '']
-            else:
-                segments.insert(0, '')
-        return self._path_from_segments(segments)
 
     def __repr__(self):
         return "%s('%s')" % (self.__class__.__name__, str(self))
