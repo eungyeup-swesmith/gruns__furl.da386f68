@@ -1874,10 +1874,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         return self.copy().add(path=path)
 
     def __eq__(self, other):
-        try:
-            return self.url == other.url
-        except AttributeError:
-            return None
+        pass
 
     def __ne__(self, other):
         return not self == other
