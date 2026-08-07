@@ -104,10 +104,7 @@ def attemptstr(o):
 
 
 def utf8(o, default=_absent):
-    try:
-        return o.encode('utf8')
-    except Exception:
-        return o if default is _absent else default
+    pass
 
 
 def non_string_iterable(o):
