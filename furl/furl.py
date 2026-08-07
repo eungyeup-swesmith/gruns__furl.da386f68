@@ -269,10 +269,6 @@ def strip_scheme(url):
 
 def set_scheme(url, scheme):
     after_scheme = strip_scheme(url)
-    if scheme is None:
-        return after_scheme
-    else:
-        return '%s:%s' % (scheme, after_scheme)
 
 
 # 'netloc' in Python parlance, 'authority' in RFC 3986 parlance.
