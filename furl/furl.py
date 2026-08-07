@@ -1335,7 +1335,7 @@ class FragmentCompositionInterface(object):
 
 
 class furl(URLPathCompositionInterface, QueryCompositionInterface,
-           FragmentCompositionInterface, UnicodeMixin):
+           FragmentCompositionInterface, ):
 
     """
     Object for simple parsing and manipulation of a URL and its
