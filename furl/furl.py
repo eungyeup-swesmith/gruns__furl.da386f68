@@ -1103,11 +1103,6 @@ class Query(object):
         return items
 
     def _extract_items_from_querystr(self, querystr):
-        items = []
-
-        pairstrs = querystr.split('&')
-        pairs = [item.split('=', 1) for item in pairstrs]
-        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''.
 
         for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):
             valid_key = is_valid_encoded_query_key(key)
@@ -1127,6 +1122,11 @@ class Query(object):
                 value_decoded = unquote(value.replace('+', ' '))
 
             items.append((key_decoded, value_decoded))
+
+        pairstrs = querystr.split('&')
+        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''.
+        items = []
+        pairs = [item.split('=', 1) for item in pairstrs]
 
         return items
 
