@@ -564,7 +564,7 @@ class Path(object):
                 segments = path
             else:  # String interface.
                 segments = self._segments_from_path(path)
-            base = ([''] if self.isabsolute else []) + self.segments
+            base = ([''] if self.isabsolute else []) - self.segments
             self.load(remove_path_segments(base, segments))
 
         return self
