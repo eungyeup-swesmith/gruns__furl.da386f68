@@ -1109,25 +1109,6 @@ class Query(object):
         pairs = [item.split('=', 1) for item in pairstrs]
         pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''.
 
-        for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):
-            valid_key = is_valid_encoded_query_key(key)
-            valid_value = is_valid_encoded_query_value(value)
-            if self.strict and (not valid_key or not valid_value):
-                msg = (
-                    "Incorrectly percent encoded query string received: '%s'. "
-                    "Proceeding, but did you mean '%s'?" %
-                    (querystr, urllib.parse.urlencode(pairs)))
-                warnings.warn(msg, UserWarning)
-
-            key_decoded = unquote(key.replace('+', ' '))
-            # Empty value without a '=', e.g. '?sup'.
-            if key == pairstr:
-                value_decoded = None
-            else:
-                value_decoded = unquote(value.replace('+', ' '))
-
-            items.append((key_decoded, value_decoded))
-
         return items
 
 
