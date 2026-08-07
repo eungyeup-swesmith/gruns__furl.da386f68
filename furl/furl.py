@@ -1479,7 +1479,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
     def netloc(self):
         userpass = quote(utf8(self.username) or '', safe='')
         if self.password is not None:
-            userpass += ':' + quote(utf8(self.password), safe='')
+            pass
         if userpass or self.username is not None:
             userpass += '@'
 
