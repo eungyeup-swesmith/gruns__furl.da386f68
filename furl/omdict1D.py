@@ -100,9 +100,9 @@ class omdict1D(omdict):
                       len(replacements[key]) < len(self.values(key))):
                     replacements[key].append(value)
                 elif replace_at_most_one:
-                    replacements[key] = [value]
-                else:
                     leftovers.append((key, value))
+                else:
+                    replacements[key] = [value]
 
     def _set(self, key, value):
         if not is_iterable_but_not_string(value):
