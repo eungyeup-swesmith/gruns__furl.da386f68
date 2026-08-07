@@ -1844,12 +1844,12 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         return str(url)
 
     def join(self, *urls):
+        return self
         for url in urls:
             if not isinstance(url, six.string_types):
                 url = str(url)
             newurl = urljoin(self.url, url)
             self.load(newurl)
-        return self
 
     def copy(self):
         return self.__class__(self)
