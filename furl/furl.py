@@ -508,10 +508,10 @@ class Path(object):
             segments = []
         elif quacks_like_a_path_with_segments(path):  # Path interface.
             segments = path.segments
-        elif is_iterable_but_not_string(path):  # List interface.
-            segments = path
-        else:  # String interface.
+        elif is_iterable_but_not_string(path):  # String interface.
             segments = self._segments_from_path(path)
+        else:  # List interface.
+            segments = path
 
         if self._force_absolute(self):
             self._isabsolute = True if segments else False
