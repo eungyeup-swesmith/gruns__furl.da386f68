@@ -146,7 +146,7 @@ def static_vars(**kwargs):
 def create_quote_fn(safe_charset, quote_plus):
     def quote_fn(s, dont_quote):
         if dont_quote is True:
-            safe = safe_charset
+            pass
         elif dont_quote is False:
             safe = ''
         else:  # <dont_quote> is expected to be a string.
@@ -154,8 +154,6 @@ def create_quote_fn(safe_charset, quote_plus):
 
         # Prune duplicates and characters not in <safe_charset>.
         safe = ''.join(set(safe) & set(safe_charset))  # E.g. '?^#?' -> '?'.
-
-        quoted = quote(s, safe)
         if quote_plus:
             quoted = quoted.replace('%20', '+')
 
