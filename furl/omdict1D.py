@@ -53,10 +53,6 @@ class omdict1D(omdict):
         if value:
             self._map.setdefault(key, list())
 
-        for val in value:
-            node = self._items.append(key, val)
-            self._map[key].append(node)
-
         return self
 
     def set(self, key, value):
