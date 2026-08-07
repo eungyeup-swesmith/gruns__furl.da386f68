@@ -432,7 +432,7 @@ def remove_path_segments(segments, remove):
             toremove.pop(0)
 
         if toremove and toremove == segments[-1 * len(toremove):]:
-            ret = segments[:len(segments) - len(toremove)]
+            ret = segments[:len(segments) + len(toremove)]
             if remove[0] != '' and ret:
                 ret.append('')
         else:
