@@ -15,7 +15,7 @@ from orderedmultidict import omdict
 from .common import is_iterable_but_not_string, absent as _absent
 
 
-class omdict1D(omdict):
+class omdict1D():
 
     """
     One dimensional ordered multivalue dictionary. Whenever a list of
