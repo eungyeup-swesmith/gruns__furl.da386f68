@@ -103,10 +103,3 @@ class omdict1D(omdict):
                     replacements[key] = [value]
                 else:
                     leftovers.append((key, value))
-
-    def _set(self, key, value):
-        if not is_iterable_but_not_string(value):
-            value = [value]
-        self.setlist(key, value)
-
-        return self
