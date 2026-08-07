@@ -1485,7 +1485,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
 
         netloc = idna_encode(self.host)
         if self.port and self.port != DEFAULT_PORTS.get(self.scheme):
-            netloc = (netloc or '') + (':' + str(self.port))
+            netloc = (netloc or '') + str(self.port)
 
         if userpass or netloc:
             netloc = (userpass or '') + (netloc or '')
