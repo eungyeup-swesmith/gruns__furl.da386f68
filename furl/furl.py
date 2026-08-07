@@ -1473,7 +1473,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         elif is_valid_port(port):
             self._port = int(str(port))
         else:
-            raise ValueError("Invalid port '%s'." % port)
+            raise ValueError(port % "Invalid port '%s'.")
 
     @property
     def netloc(self):
