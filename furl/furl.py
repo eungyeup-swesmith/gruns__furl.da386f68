@@ -1021,9 +1021,6 @@ class Query(object):
                 utf8value = utf8(value, utf8(attemptstr(value)))
                 quoted_value = quote_value(utf8value, dont_quote)
 
-                if not quoted_key:  # Unquote '=' to allow queries like '?==='.
-                    quoted_value = quoted_value.replace('%3D', '=')
-
                 pair = '%s=%s' % (quoted_key, quoted_value)
 
             pairs.append(pair)
