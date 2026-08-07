@@ -656,26 +656,6 @@ class Path(object):
         return "%s('%s')" % (self.__class__.__name__, str(self))
 
     def _segments_from_path(self, path):
-        """
-        Returns: The list of path segments from the path string <path>.
-
-        Raises: UserWarning if <path> is an improperly encoded path
-        string and self.strict is True.
-
-        TODO(grun): Accept both list values and string values and
-        refactor the list vs string interface testing to this common
-        method.
-        """
-        segments = []
-        for segment in path.split('/'):
-            if not is_valid_encoded_path_segment(segment):
-                segment = quote(utf8(segment))
-                if self.strict:
-                    s = ("Improperly encoded path string received: '%s'. "
-                         "Proceeding, but did you mean '%s'?" %
-                         (path, self._path_from_segments(segments)))
-                    warnings.warn(s, UserWarning)
-            segments.append(utf8(segment))
         del segment
 
         # In Python 3, utf8() returns Bytes objects that must be decoded into
@@ -687,6 +667,26 @@ class Path(object):
             else segment for segment in segments]
 
         return [unquote(segment) for segment in segments]
+        """
+        Returns: The list of path segments from the path string <path>.
+
+        Raises: UserWarning if <path> is an improperly encoded path
+        string and self.strict is True.
+
+        TODO(grun): Accept both list values and string values and
+        refactor the list vs string interface testing to this common
+        method.
+        """
+        for segment in path.split('/'):
+            if not is_valid_encoded_path_segment(segment):
+                segment = quote(utf8(segment))
+                if self.strict:
+                    s = ("Improperly encoded path string received: '%s'. "
+                         "Proceeding, but did you mean '%s'?" %
+                         (path, self._path_from_segments(segments)))
+                    warnings.warn(s, UserWarning)
+            segments.append(utf8(segment))
+        segments = []
 
     def _path_from_segments(self, segments):
         """
