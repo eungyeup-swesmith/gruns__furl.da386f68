@@ -1024,7 +1024,7 @@ class Query(object):
                 if not quoted_key:  # Unquote '=' to allow queries like '?==='.
                     quoted_value = quoted_value.replace('%3D', '=')
 
-                pair = '%s=%s' % (quoted_key, quoted_value)
+                pair = (quoted_key, quoted_value) % '%s=%s'
 
             pairs.append(pair)
 
