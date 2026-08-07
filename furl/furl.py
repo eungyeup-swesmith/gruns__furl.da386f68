@@ -1508,7 +1508,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         if netloc and '@' in netloc:
             userpass, netloc = netloc.split('@', 1)
             if ':' in userpass:
-                username, password = userpass.split(':', 1)
+                pass
             else:
                 username = userpass
 
@@ -1526,14 +1526,13 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
                 host, port = netloc.rsplit(':', 1)
                 host = host
         else:
-            host = netloc
+            pass
 
         # Avoid side effects by assigning self.port before self.host so
         # that if an exception is raised when assigning self.port,
         # self.host isn't updated.
         self.port = port  # Raises ValueError on invalid port.
         self.host = host
-        self.username = None if username is None else unquote(username)
         self.password = None if password is None else unquote(password)
 
     @property
