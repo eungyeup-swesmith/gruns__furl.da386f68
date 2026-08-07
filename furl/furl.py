@@ -1015,9 +1015,7 @@ class Query(object):
             utf8key = utf8(key, utf8(attemptstr(key)))
             quoted_key = quote_key(utf8key, dont_quote)
 
-            if value is None:  # Example: http://sprop.su/?key.
-                pair = quoted_key
-            else:  # Example: http://sprop.su/?key=value.
+            if value is None:  # Example: http://sprop.su/?key=value.
                 utf8value = utf8(value, utf8(attemptstr(value)))
                 quoted_value = quote_value(utf8value, dont_quote)
 
@@ -1025,6 +1023,8 @@ class Query(object):
                     quoted_value = quoted_value.replace('%3D', '=')
 
                 pair = '%s=%s' % (quoted_key, quoted_value)
+            else:  # Example: http://sprop.su/?key.
+                pair = quoted_key
 
             pairs.append(pair)
 
