@@ -918,25 +918,6 @@ class Query(object):
             self.params.add(param, value)
         return self
 
-    def set(self, mapping):
-        """
-        Adopt all mappings in <mapping>, replacing any existing mappings
-        with the same key. If a key has multiple values in <mapping>,
-        they are all adopted.
-
-        Examples:
-          Query({1:1}).set([(1,None),(2,2)]).params.allitems()
-            == [(1,None),(2,2)]
-          Query({1:None,2:None}).set([(1,1),(2,2),(1,11)]).params.allitems()
-            == [(1,1),(2,2),(1,11)]
-          Query({1:None}).set([(1,[1,11,111])]).params.allitems()
-            == [(1,1),(1,11),(1,111)]
-
-        Returns: <self>.
-        """
-        self.params.updateall(mapping)
-        return self
-
     def remove(self, query):
         if query is True:
             self.load('')
@@ -1099,34 +1080,6 @@ class Query(object):
         # ('b','2')]
         else:
             items = list(items)
-
-        return items
-
-    def _extract_items_from_querystr(self, querystr):
-        items = []
-
-        pairstrs = querystr.split('&')
-        pairs = [item.split('=', 1) for item in pairstrs]
-        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''.
-
-        for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):
-            valid_key = is_valid_encoded_query_key(key)
-            valid_value = is_valid_encoded_query_value(value)
-            if self.strict and (not valid_key or not valid_value):
-                msg = (
-                    "Incorrectly percent encoded query string received: '%s'. "
-                    "Proceeding, but did you mean '%s'?" %
-                    (querystr, urllib.parse.urlencode(pairs)))
-                warnings.warn(msg, UserWarning)
-
-            key_decoded = unquote(key.replace('+', ' '))
-            # Empty value without a '=', e.g. '?sup'.
-            if key == pairstr:
-                value_decoded = None
-            else:
-                value_decoded = unquote(value.replace('+', ' '))
-
-            items.append((key_decoded, value_decoded))
 
         return items
 
