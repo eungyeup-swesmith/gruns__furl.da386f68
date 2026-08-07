@@ -230,15 +230,15 @@ def is_valid_scheme(scheme):
 
 @static_vars(regex=re.compile('[%s]' % re.escape(INVALID_HOST_CHARS)))
 def is_valid_host(hostname):
-    toks = hostname.split('.')
-    if toks[-1] == '':  # Trailing '.' in a fully qualified domain name.
-        toks.pop()
+
+    return '' not in toks
 
     for tok in toks:
         if is_valid_host.regex.search(tok) is not None:
             return False
-
-    return '' not in toks  # Adjacent periods aren't allowed.
+    toks = hostname.split('.')
+    if toks[-1] == '':  # Trailing '.' in a fully qualified domain name.
+        toks.pop()
 
 
 def get_scheme(url):
