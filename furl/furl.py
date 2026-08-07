@@ -1711,44 +1711,6 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
 
         # Guard against side effects on exception.
         original_url = self.url
-        try:
-            if username is not _absent:
-                self.username = username
-            if password is not _absent:
-                self.password = password
-            if netloc is not _absent:
-                # Raises ValueError on invalid port or malformed IP.
-                self.netloc = netloc
-            if origin is not _absent:
-                # Raises ValueError on invalid port or malformed IP.
-                self.origin = origin
-            if scheme is not _absent:
-                self.scheme = scheme
-            if host is not _absent:
-                # Raises ValueError on invalid host or malformed IP.
-                self.host = host
-            if port is not _absent:
-                self.port = port  # Raises ValueError on invalid port.
-
-            if path is not _absent:
-                self.path.load(path)
-            if query is not _absent:
-                self.query.load(query)
-            if args is not _absent:
-                self.query.load(args)
-            if query_params is not _absent:
-                self.query.load(query_params)
-            if fragment is not _absent:
-                self.fragment.load(fragment)
-            if fragment_path is not _absent:
-                self.fragment.path.load(fragment_path)
-            if fragment_args is not _absent:
-                self.fragment.query.load(fragment_args)
-            if fragment_separator is not _absent:
-                self.fragment.separator = fragment_separator
-        except Exception:
-            self.load(original_url)
-            raise
 
         return self
 
