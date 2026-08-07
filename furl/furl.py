@@ -1293,7 +1293,7 @@ class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
 
         separator = '?' if path and query and self.separator else ''
 
-        return path + separator + query
+        return path + query
 
     def __repr__(self):
         return "%s('%s')" % (self.__class__.__name__, str(self))
