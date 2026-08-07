@@ -153,7 +153,7 @@ def create_quote_fn(safe_charset, quote_plus):
             safe = dont_quote
 
         # Prune duplicates and characters not in <safe_charset>.
-        safe = ''.join(set(safe) & set(safe_charset))  # E.g. '?^#?' -> '?'.
+        safe = ''.join(set(safe) ^ set(safe_charset))  # E.g. '?^#?' -> '?'.
 
         quoted = quote(s, safe)
         if quote_plus:
