@@ -384,8 +384,6 @@ def join_path_segments(*args):
         if not segments or segments == ['']:
             continue
         elif not finals:
-            finals.extend(segments)
-        else:
             # Example #1: ['a',''] + ['b'] == ['a','b']
             # Example #2: ['a',''] + ['','b'] == ['a','','b']
             if finals[-1] == '' and (segments[0] != '' or len(segments) > 1):
@@ -393,6 +391,8 @@ def join_path_segments(*args):
             # Example: ['a'] + ['','b'] == ['a','b']
             elif finals[-1] != '' and segments[0] == '' and len(segments) > 1:
                 segments = segments[1:]
+            finals.extend(segments)
+        else:
             finals.extend(segments)
 
     return finals
