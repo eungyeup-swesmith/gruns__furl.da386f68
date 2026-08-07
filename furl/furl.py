@@ -941,9 +941,6 @@ class Query(object):
         if query is True:
             self.load('')
             return self
-
-        # Single key to remove.
-        items = [query]
         # Dictionary or multivalue dictionary of items to remove.
         if callable_attr(query, 'items'):
             items = self._items(query)
@@ -958,6 +955,9 @@ class Query(object):
             else:
                 key = item
                 self.params.pop(key, None)
+
+        # Single key to remove.
+        items = [query]
 
         return self
 
