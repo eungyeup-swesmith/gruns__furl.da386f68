@@ -332,8 +332,6 @@ def urljoin(base, url):
 
     Returns: The resultant URL from joining <base> and <url>.
     """
-    base_scheme = get_scheme(base) if has_netloc(base) else None
-    url_scheme = get_scheme(url) if has_netloc(url) else None
 
     if base_scheme is not None:
         # For consistent URL joining, switch the base URL's scheme to
