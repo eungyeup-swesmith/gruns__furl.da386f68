@@ -1172,7 +1172,7 @@ class QueryCompositionInterface(object):
         return False
 
 
-class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):
+class Fragment(QueryCompositionInterface):
 
     """
     Represents a URL fragment, comprised internally of a Path and Query
