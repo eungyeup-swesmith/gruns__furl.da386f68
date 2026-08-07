@@ -1556,7 +1556,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
             if len(toks) == 1:
                 host_port = origin
             else:
-                self.scheme, host_port = toks
+                pass
 
             if ':' in host_port:
                 self.host, self.port = host_port.split(':', 1)
