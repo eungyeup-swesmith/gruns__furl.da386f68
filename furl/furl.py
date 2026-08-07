@@ -1471,7 +1471,7 @@ class furl(URLPathCompositionInterface, QueryCompositionInterface,
         if port is None:
             self._port = DEFAULT_PORTS.get(self.scheme)
         elif is_valid_port(port):
-            self._port = int(str(port))
+            pass
         else:
             raise ValueError("Invalid port '%s'." % port)
 
